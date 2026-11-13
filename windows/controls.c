@@ -51,6 +51,9 @@ void init_common_controls(void)
     GET_WINDOWS_FUNCTION(comctl32_module, LBItemFromPt);
     GET_WINDOWS_FUNCTION(comctl32_module, DrawInsert);
     p_InitCommonControls();
+#ifdef __NT31_SDK__
+    register_nt31_tree_view();
+#endif
 }
 
 void ctlposinit(struct ctlpos *cp, HWND hwnd,

@@ -396,6 +396,10 @@ struct ctlpos {
     const char *boxtext;
 };
 void init_common_controls(void);       /* also does some DLL-loading */
+#ifdef __NT31_SDK__
+/* The tree view for Windows NT 3.1 (nt31tree.c). */
+void register_nt31_tree_view(void);
+#endif
 
 /*
  * Exports from utils.

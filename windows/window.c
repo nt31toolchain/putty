@@ -500,6 +500,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
      * Initialize COM.
      */
     hr = CoInitialize(NULL);
+#ifdef __NT31_SDK__
+    /* Windows NT 3.1 has no 32-bit COM; only the jump list needs it. */
+    if (hr == E_NOTIMPL)
+        hr = S_FALSE;
+#endif
     if (hr != S_OK && hr != S_FALSE) {
         char *str = dupprintf("%s Fatal Error", appname);
         MessageBox(NULL, "Failed to initialize COM subsystem",

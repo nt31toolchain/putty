@@ -8,6 +8,7 @@
  * default stuff used for local development runs of 'make'.
  */
 
-#define TEXTVER "Unidentified build"
-#define SSHVER "-Unidentified-Local-Build"
-#define BINARY_VERSION 0,0,0,0
+#define RELEASE 0.85
+#define TEXTVER "Release 0.85"
+#define SSHVER "-Release-0.85"
+#define BINARY_VERSION 0,85,0,0
